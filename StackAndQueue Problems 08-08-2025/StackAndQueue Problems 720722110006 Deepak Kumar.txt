@@ -1,0 +1,293 @@
+import java.util.*;
+public class Mainstack {
+    public static void main(String[] args) {
+	//Reverse the First K Elements of a Queue  : 
+
+        int k=3;
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter No of Elements");
+        int n=sc.nextInt();
+        Queue q1=new Queue(n);
+        for(int i=0;i<n;i++){
+            q1.enqueue(sc.nextInt());
+        }
+        Queue out=new Queue(n);
+        Stack s1=new Stack(k);
+        for(int i=0;i<k;i++){
+            s1.push(q1.dequeue());
+        }
+        for(int i=0;i<k;i++){
+            out.enqueue(s1.pop());
+        }
+        int last=n-k;
+        for(int j=0;j<last;j++){
+            out.enqueue(q1.dequeue());
+        }
+        System.out.println("Output");
+        out.display();
+
+	
+	//Interleave the First Half and Second Half of a Queue:
+
+	Scanner sc=new Scanner(System.in);
+        System.out.println("Enter No of Elements");
+        int n=sc.nextInt();
+        Queue q1=new Queue(n);
+        Queue q2=new Queue(n/2);
+        Queue out=new Queue(n);
+        for(int i=0;i<n;i++){
+            q1.enqueue(sc.nextInt());
+        }
+        for(int i=0;i<n/2;i++){
+            q2.enqueue(q1.dequeue());
+        }
+        for(int i=0;i<n/2;i++){
+            out.enqueue(q2.dequeue());
+            out.enqueue(q1.dequeue());
+        }
+        System.out.println("Output");
+        out.display();
+
+
+	//Reverse a String using Stack:
+
+	Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the Word");
+        String inp=sc.nextLine();
+        String out="";
+        StackString s1=new StackString(1);
+        s1.push(inp);
+        for(int i=s1.pop().length()-1;i>=0;i--){
+            out+=String.valueOf(inp.charAt(i));
+        }
+        System.out.println(out);
+
+    }
+}
+
+class StackString {
+    private String[] arr;
+    private int maxSize;
+    private int top;
+
+    public StackString(int size) {
+        arr = new String[size];
+        maxSize = size;
+        top = -1;
+    }
+
+    public void push(String data) {
+        if (top == maxSize - 1) {
+            System.out.println("Stack Overflow");
+            return;
+        }
+        arr[++top] = data;
+    }
+
+    public String pop() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return "Empty";
+        }
+        return arr[top--];
+    }
+
+    public String peek() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return "Empty";
+        }
+        return arr[top];
+    }
+
+    public void display() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return;
+        }
+        for (int i = top; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+
+    public boolean isEmpty(){
+        return top==-1;
+    }
+    public boolean isFull(){
+        return top==maxSize-1;
+    }
+}
+
+class Stack {
+    private int[] arr;
+    private int maxSize;
+    private int top;
+
+    public Stack(int size) {
+        arr = new int[size];
+        maxSize = size;
+        top = -1;
+    }
+
+    public void push(int data) {
+        if (top == maxSize - 1) {
+            System.out.println("Stack Overflow");
+            return;
+        }
+        arr[++top] = data;
+    }
+
+    public int pop() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return top;
+        }
+        return arr[top--];
+    }
+
+    public int peek() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return -1;
+        }
+        return arr[top];
+    }
+
+    public void display() {
+        if (top == -1) {
+            System.out.println("Stack Underflow");
+            return;
+        }
+        for (int i = top; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+
+    public boolean isEmpty(){
+        return top==-1;
+    }
+    public boolean isFull(){
+        return top==maxSize-1;
+    }
+}
+
+
+class Queue{
+    private int[] queue;
+    private int front,rear,size,maxSize;
+
+    public Queue(int maxSize){
+        this.maxSize=maxSize;
+        queue=new int[maxSize];
+        front=-1;
+        rear=-1;
+    }
+    public boolean isEmpty(){
+        return front==-1 && rear==-1 || front>rear;
+    }
+    public boolean isFull(){
+        return rear==maxSize-1;
+    }
+    public void enqueue(int data){
+        if(isFull()){
+            System.out.println("Queue is Full");
+            return;
+        }
+        if(front==-1){
+            front=0;
+        }
+        queue[++rear]=data;
+    }
+    public int dequeue(){
+        if(isEmpty()){
+            System.out.println("Queue is Empty");
+            return -1;
+        }
+        int value = queue[front];
+        if(front==rear){
+            front=-1;
+            rear=-1;
+        }else{
+            front++;
+        }
+        return value;
+    }
+    public int poll(){
+        return dequeue();
+    }
+    public int element(){
+        if(isEmpty()){
+            System.out.println("Queue is Full");
+        }
+        return queue[front];
+    }
+    public void display(){
+        if(isEmpty()){
+            System.out.println("Queue is Empty");
+            return;
+        }
+        for(int i=front;i<=rear;i++){
+            System.out.println(queue[i]);
+        }
+    }
+}
+
+class QueueString{
+    private String[] queue;
+    private int front,rear,size,maxSize;
+
+    public QueueString(int maxSize){
+        this.maxSize=maxSize;
+        queue=new String[maxSize];
+        front=-1;
+        rear=-1;
+    }
+    public boolean isEmpty(){
+        return front==-1 && rear==-1 || front>rear;
+    }
+    public boolean isFull(){
+        return rear==maxSize-1;
+    }
+    public void enqueue(String data){
+        if(isFull()){
+            System.out.println("Queue is Full");
+            return;
+        }
+        if(front==-1){
+            front=0;
+        }
+        queue[++rear]=data;
+    }
+    public String dequeue(){
+        if(isEmpty()){
+            System.out.println("Queue is Empty");
+            return "Empty";
+        }
+        String value = queue[front];
+        if(front==rear){
+            front=-1;
+            rear=-1;
+        }else{
+            front++;
+        }
+        return value;
+    }
+    public String poll(){
+        return dequeue();
+    }
+    public String element(){
+        if(isEmpty()){
+            System.out.println("Queue is Full");
+        }
+        return queue[front];
+    }
+    public void display(){
+        if(isEmpty()){
+            System.out.println("Queue is Empty");
+            return;
+        }
+        for(int i=front;i<=rear;i++){
+            System.out.println(queue[i]);
+        }
+    }
+}
